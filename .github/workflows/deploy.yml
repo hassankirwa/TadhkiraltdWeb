@@ -1,0 +1,90 @@
+name: Build and deploy
+
+# Pull requests into main: build only (a check that the site still builds).
+# Push to main (a direct push or a merged PR): build, then deploy dist/ to the server.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch: # lets you re-run a deploy by hand from the Actions tab
+
+# Never run two deploys at once; a newer push waits for the one in progress.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      # Fail before deploying if the build left out anything the site needs.
+      - name: Check build output
+        run: |
+          for f in index.html 404.html sitemap.xml robots.txt llms.txt; do
+            test -s "dist/$f" || { echo "missing dist/$f"; exit 1; }
+          done
+          ls dist/assets/*.js dist/assets/*.css > /dev/null
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      # Only the contents of dist/ are sent. --delay-updates puts every new file in
+      # place at the end of the transfer, and --delete-delay removes old files after
+      # that, so visitors never see a half-uploaded site.
+      #
+      # The deploy key on the server is locked to `rrsync /var/www/tadhkira`: it can
+      # only sync files, and every path is inside that folder. So the destination
+      # "/" here IS /var/www/tadhkira on the server.
+      - name: Upload dist/ to the server
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          rsync -rlz --checksum --delay-updates --delete-delay --itemize-changes \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
+            dist/ "$USER@$HOST:/"
+
+      - name: Check the live site
+        run: |
+          sleep 2
+          curl -fsS -o /dev/null -w "home: %{http_code}\n" https://tadhkiraltd.com/
+          curl -fsS -o /dev/null -w "acadex: %{http_code}\n" https://tadhkiraltd.com/products/acadex

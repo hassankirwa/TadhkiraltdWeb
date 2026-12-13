@@ -7,7 +7,7 @@
 export const homeFaqs = [
   {
     q: 'What does Tadhkira do?',
-    a: 'Tadhkira Limited builds software for organisations and governments across Africa and the Middle East. Our own products are Tadhkira ERP, Acadex (school management), Amana (NGO management), Amber POS (restaurants) and DotGMP (pharmaceutical quality and manufacturing). We also build custom web apps, mobile apps, SaaS platforms, AI and automation, IoT and cybersecurity solutions, give IT consulting, and build national tax and revenue systems for governments.',
+    a: 'Tadhkira Limited builds software for organisations and governments across Africa and the Middle East. Our own products are Tadhkira ERP, Acadex (school management system), Amana (NGO management), Amber POS (restaurants) and DotGMP (pharmaceutical quality and manufacturing). We also build custom web apps, mobile apps, SaaS platforms, AI and automation, IoT and cybersecurity solutions, give IT consulting, and build national tax and revenue systems for governments.',
   },
   {
     q: 'Where is Tadhkira located?',
