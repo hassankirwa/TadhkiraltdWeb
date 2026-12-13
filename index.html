@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--head-->
+    <meta name="theme-color" content="#0A1422" />
+    <script>
+      // Old links like /#/products/acadex now go to /products/acadex.
+      if (/^#\/./.test(location.hash)) location.replace(location.hash.slice(1));
+      // Apply the saved light/dark choice before the first paint.
+      try { var t = localStorage.getItem('tadhkira-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A1422'/%3E%3Cg transform='translate(9 9) scale(.82)'%3E%3Cpath d='M18 6 H64 L88 30 V88 a6 6 0 0 1 -6 6 H18 a6 6 0 0 1 -6 -6 V12 a6 6 0 0 1 6 -6 Z' fill='%23F4F6F8'/%3E%3Cpath d='M64 6 V24 a6 6 0 0 0 6 6 H88 Z' fill='%2314C9A4'/%3E%3Cpath d='M28 42 H72 V54 H56 V82 H44 V54 H28 Z' fill='%230A1422'/%3E%3C/g%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
