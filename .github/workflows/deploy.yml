@@ -83,8 +83,24 @@ jobs:
             -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes" \
             dist/ "$USER@$HOST:/"
 
+      # Exact status codes, so a redirect or the home page can't pass for the right answer.
+      # These depend on nginx/tadhkira.conf, which this workflow does NOT install: if they
+      # fail, the files were still uploaded, but the server is not using that config.
       - name: Check the live site
         run: |
           sleep 2
-          curl -fsS -o /dev/null -w "home: %{http_code}\n" https://tadhkiraltd.com/
-          curl -fsS -o /dev/null -w "acadex: %{http_code}\n" https://tadhkiraltd.com/products/acadex
+          failed=0
+          check() { # url, expected "status redirect-target"
+            got=$(curl -sS -m 20 -o /dev/null -w '%{http_code} %{redirect_url}' "$1") || true
+            if [ "$got" = "$2" ]; then
+              echo "ok: $1 -> $got"
+            else
+              echo "::error::$1 returned '$got', expected '$2'"
+              failed=1
+            fi
+          }
+          check https://tadhkiraltd.com/ "200 "
+          check https://tadhkiraltd.com/products/acadex "200 "
+          check https://tadhkiraltd.com/nope "404 "
+          check https://www.tadhkiraltd.com/ "301 https://tadhkiraltd.com/"
+          exit $failed
