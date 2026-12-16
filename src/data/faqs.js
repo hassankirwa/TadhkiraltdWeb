@@ -19,7 +19,7 @@ export const homeFaqs = [
   },
   {
     q: 'Who runs Tadhkira?',
-    a: 'Tadhkira is led by its two co-founders and directors. Issa Ahmed leads project and product management, delivery, innovation and risk. Hassan Kirwa leads technology and AI.',
+    a: 'Tadhkira is led by its two co-founders and directors. Issa Ahmed leads project and product management, delivery, innovation and risk. Hassan Kirwa leads technology and AI and oversees design, development, testing and Agile delivery.',
   },
   {
     q: 'Can Tadhkira build custom software for my business?',

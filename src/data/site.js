@@ -57,8 +57,8 @@ export const directors = [
   },
   {
     name: 'Hassan Kirwa',
-    title: 'Co-founder & Director · Technology and AI',
-    bio: 'Hassan is an AI-driven full-stack lead who has driven digital transformation across financial services, manufacturing, aviation and telecoms. He leads large-scale automation programmes and builds with Python, Next.js, ERPNext, Odoo and PostgreSQL, turning complex business problems into simple, working systems. A University of Nairobi alumnus.',
+    title: 'Co-founder & Director · Technology and AI, Design, Development, Testing and Agile Delivery',
+    bio: 'Hassan leads technology and AI at Tadhkira and oversees design, development, testing and Agile delivery, so every system is designed well, built cleanly, tested properly and shipped in steady, visible steps. An AI-driven full-stack lead, he has driven digital transformation across financial services, manufacturing, aviation and telecoms, and has worked as a Senior RPA Consultant on many large projects and systems. He leads large-scale automation programmes and builds with Python, Next.js, ERPNext, Odoo and PostgreSQL, turning complex business problems into simple, working systems. A University of Nairobi alumnus.',
     photo: hassanPhoto,
   },
 ]
