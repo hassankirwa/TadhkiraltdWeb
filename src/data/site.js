@@ -51,8 +51,8 @@ export const analytics = {
 export const directors = [
   {
     name: 'Issa Ahmed',
-    title: 'Co-founder & Director · Security, Risk and Delivery',
-    bio: 'Issa leads security, risk and project delivery at Tadhkira. He takes every client system from scoping and planning through design, build and go-live. He keeps projects on time, on budget and secure from day one by finding risks early and fixing them before they become problems. His background spans software project management, custom systems development and risk advisory. A Strathmore University alumnus.',
+    title: 'Co-founder & Director · Project Delivery',
+    bio: 'Issa leads project delivery at Tadhkira. He takes every client system from scoping and planning through design, build and go-live, and keeps projects on time and on budget. His background spans software project management and custom systems development. A Strathmore University alumnus.',
     photo: issaPhoto, // replace the file in src/assets/team/ to change it
   },
   {
