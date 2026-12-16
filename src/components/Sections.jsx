@@ -96,12 +96,15 @@ export function Directors() {
         <div className="team">
           {directors.map((d, i) => (
             <Reveal key={d.name} className="person" delay={i * 0.1}>
-              <div className={`avatar ${d.photo ? 'avatar--photo' : ''}`}>{d.photo ? <img src={d.photo} alt={`${d.name}, ${d.title} of Tadhkira`} loading="lazy" /> : initials(d.name)}</div>
-              <div>
-                <h3>{d.name}</h3>
-                <div className="person__title">{d.title}</div>
-                <p>{d.bio}</p>
+              <div className="person__head">
+                <div className={`avatar ${d.photo ? 'avatar--photo' : ''}`}>{d.photo ? <img src={d.photo} alt={`${d.name}, ${d.title} of Tadhkira`} loading="lazy" /> : initials(d.name)}</div>
+                <div>
+                  <h3>{d.name}</h3>
+                  <div className="person__title">{d.title.split(' · ')[0]}</div>
+                </div>
               </div>
+              {d.focus && <ul className="person__focus" aria-label={`${d.name} leads`}>{d.focus.map((f) => <li key={f}>{f}</li>)}</ul>}
+              <p>{d.bio}</p>
             </Reveal>
           ))}
         </div>

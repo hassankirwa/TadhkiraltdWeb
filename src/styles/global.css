@@ -624,3 +624,21 @@ p { margin: 0; }
 .faq__icon { flex-shrink: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--surface-2); color: var(--accent-text); transition: transform 0.35s var(--ease); }
 .faq__item details[open] .faq__icon { transform: rotate(45deg); }
 .faq__item details p { padding: 0 26px 24px; margin: 0; color: var(--muted); font-size: 16.5px; max-width: 760px; }
+
+/* ───────── Director cards: header, focus tags, then bio ───────── */
+.team { align-items: stretch; }
+.person { flex-direction: column; align-items: stretch; gap: 20px; padding: 36px; }
+.person__head { display: flex; align-items: center; gap: 22px; }
+.person__head .avatar--photo { width: 112px; height: 140px; flex-shrink: 0; }
+.person__head h3 { font-size: 28px; line-height: 1.15; }
+.person__title { margin: 8px 0 0; }
+.person__focus { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.person__focus li {
+  padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2);
+  font-size: 13px; font-weight: 500; color: var(--text);
+}
+.person p { margin: 0; font-size: 16px; line-height: 1.7; }
+@media (max-width: 480px) {
+  .person { padding: 26px; }
+  .person__head .avatar--photo { width: 96px; height: 120px; }
+}
