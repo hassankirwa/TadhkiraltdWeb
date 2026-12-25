@@ -10,7 +10,7 @@ const dist = path.join(root, 'dist')
 const serverDir = path.join(root, 'dist-server')
 
 const mod = await import(pathToFileURL(path.join(serverDir, 'entry-server.js')).href)
-const { render, routes, headHtml, headFor, allOfferings, products, company, homeFaqs, homeSeo, pageSeo } = mod
+const { render, routes, headHtml, headFor, allOfferings, products, company, directors, governments, homeFaqs, productFaqs, homeSeo, pageSeo } = mod
 const SITE = company.url.replace(/\/$/, '')
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
@@ -18,9 +18,13 @@ if (!template.includes('<!--head-->') || !template.includes('<div id="root"></di
   throw new Error('dist/index.html is missing the <!--head--> or <div id="root"> marker')
 }
 
+// Preload the two main fonts so text shows sooner (better load speed scores).
+const fonts = fs.readdirSync(path.join(dist, 'assets')).filter((f) => /^(space-grotesk|inter)-latin-wght-normal-.*\.woff2$/.test(f))
+const preload = fonts.map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`).join('\n    ')
+
 const page = (url) =>
   template
-    .replace('<!--head-->', headHtml(url))
+    .replace('<!--head-->', headHtml(url) + '\n    ' + preload)
     .replace('<div id="root"></div>', `<div id="root">${render(url)}</div>`)
 
 const write = (file, text) => {
@@ -76,6 +80,7 @@ write(path.join(dist, 'llms.txt'), [
   ...services.map(link),
   '',
   '## Company',
+  `- [Full site content in one file](${SITE}/llms-full.txt): every product, service, FAQ, director bio and office detail in plain text`,
   `- [Home](${SITE}/): Overview, government work, leadership, FAQs and contact form`,
   '- Directors: Issa Ahmed (Co-founder & Director, project and product management, delivery, innovation and risk) and Hassan Kirwa (Co-founder & Director, technology and AI, design, development, testing and Agile delivery)',
   ...company.offices.map((o) => `- ${o.label}: ${o.address}. ${o.city} hours: ${company.officeHours.find((h) => h.city === o.city)?.hours} (${company.officeHours.find((h) => h.city === o.city)?.zone})`),
@@ -87,6 +92,56 @@ write(path.join(dist, 'llms.txt'), [
   '',
 ].join('\n'))
 
+// 5. llms-full.txt — the whole site as plain text, so an AI assistant can answer from one file.
+const bullets = (arr) => arr.map((x) => `- ${x}`).join('\n')
+const faqBlock = (faqs = []) => faqs.map((f) => `**${f.q}**\n${f.a}`).join('\n\n')
+const offering = (p) => [
+  `### ${p.name}`,
+  `${p.tagline}`,
+  `URL: ${SITE}/products/${p.slug}`,
+  '',
+  p.summary,
+  '',
+  '**What it includes**',
+  bullets(p.features.map((f) => `${f.title}: ${f.text}`)),
+  '',
+  `**Who it is for:** ${p.audience.join(', ')}`,
+  ...(p.standards ? [`**Designed to support:** ${p.standards.join(', ')}`] : []),
+  `**What you get:** ${p.deliverables.join('; ')}`,
+  `**Built with:** ${p.tech.join(', ')}`,
+  ...(productFaqs[p.slug] ? ['', '**Questions**', '', faqBlock(productFaqs[p.slug])] : []),
+  '',
+].join('\n')
+write(path.join(dist, 'llms-full.txt'), [
+  `# ${company.legalName}: full site content`,
+  '',
+  `> ${homeSeo.description}`,
+  '',
+  `Website: ${SITE}/  |  Summary version: ${SITE}/llms.txt`,
+  '',
+  '## About',
+  `${company.legalName} is a software company headquartered in Nairobi, Kenya, with a Middle East office in Dubai, UAE. ${company.tagline}`,
+  `Governments we have built national tax and revenue systems for: ${governments.map((g) => `${g.name} (${g.region})`).join(', ')}.`,
+  '',
+  '## Leadership',
+  ...directors.flatMap((d) => [`### ${d.name}`, d.title, d.bio, '']),
+  '## Offices and contact',
+  ...company.offices.map((o) => `- ${o.label} (${o.city}): ${o.address}. Hours: ${company.officeHours.find((h) => h.city === o.city)?.hours}, ${company.officeHours.find((h) => h.city === o.city)?.zone}`),
+  `- Phone / WhatsApp: ${company.phone}`,
+  `- Email: ${company.email}`,
+  '',
+  '## Products',
+  '',
+  ...products.map(offering),
+  '## Services',
+  '',
+  ...allOfferings.filter((p) => !products.includes(p)).map(offering),
+  '## Frequently asked questions',
+  '',
+  faqBlock(homeFaqs),
+  '',
+].join('\n'))
+
 // Server bundle is only needed during the build.
 fs.rmSync(serverDir, { recursive: true, force: true })
-console.log(`Pre-rendered ${routes.length} pages + 404.html, sitemap.xml, robots.txt, llms.txt`)
+console.log(`Pre-rendered ${routes.length} pages + 404.html, sitemap.xml, robots.txt, llms.txt, llms-full.txt`)

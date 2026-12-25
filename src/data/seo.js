@@ -5,9 +5,9 @@
 // ─────────────────────────────────────────────────────────────
 
 export const homeSeo = {
-  title: 'Tadhkira LTD | ERP, software and government revenue systems for Africa and the Middle East',
+  title: 'Tadhkira LTD | ERP, Software & Revenue Systems for Africa',
   description:
-    'Tadhkira builds custom ERP, Acadex school management, Amana NGO management, Amber restaurant POS, DotGMP pharmaceutical management and national tax and revenue systems for organisations and governments across Africa and the Middle East.',
+    'Tadhkira builds ERP, school, NGO, restaurant and pharma software and national tax systems for businesses and governments in Africa and the Middle East.',
   image: 'og-home.png',
 }
 
@@ -18,7 +18,7 @@ export const pageSeo = {
     image: 'og-erp.png',
   },
   acadex: {
-    title: 'Acadex | School management system for admissions, fees and exams',
+    title: 'Acadex | School Management System for African Schools',
     description: 'Acadex runs your whole school: admissions, fees, exams and report cards, attendance, timetables, SMS and a parent portal. Built for schools in Africa.',
     image: 'og-acadex.png',
   },
@@ -28,17 +28,17 @@ export const pageSeo = {
     image: 'og-amana.png',
   },
   'amber-pos': {
-    title: 'Amber POS | Restaurant POS with M-Pesa, stock and staff control',
-    description: 'Amber is a restaurant management platform with built-in M-Pesa, live tables, recipe-level stock control and staff accountability. Works offline, reports on your phone.',
+    title: 'Amber POS | Restaurant POS with M-Pesa and Stock Control',
+    description: 'Amber is a restaurant management platform with built-in M-Pesa, live tables, recipe-level stock control and staff accountability. Works offline.',
     image: 'og-amber-pos.png',
   },
   dotgmp: {
-    title: 'DotGMP | GMP-ready pharmaceutical manufacturing and QMS software',
+    title: 'DotGMP | GMP-Ready Pharma Manufacturing and QMS Software',
     description: 'Cloud pharmaceutical management software for manufacturers, importers and distributors: document control, QA, QC, production and audit trail, built around GMP.',
     image: 'og-dotgmp.png',
   },
   'gov-revenue': {
-    title: 'Government Revenue Systems | National tax and revenue software',
+    title: 'Government Revenue Systems | National Tax Software',
     description: 'National tax and revenue systems for governments across Africa: taxpayer registration, returns, payments, reconciliation, revenue dashboards and audit.',
     image: 'og-services.png',
   },

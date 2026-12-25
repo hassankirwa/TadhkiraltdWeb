@@ -33,6 +33,9 @@ export const company = {
     { city: 'Nairobi', hours: 'Mon to Fri, 8:00 AM to 6:00 PM', zone: 'EAT · UTC+3' },
     { city: 'Dubai', hours: 'Mon to Fri, 8:00 AM to 6:00 PM', zone: 'GST · UTC+4' },
   ],
+  // Official profiles (LinkedIn, X, Facebook, Instagram, YouTube ...). Full https:// links.
+  // Search engines and AI assistants use them to confirm who Tadhkira is. Leave empty if none.
+  social: [],
   responsePromise: 'We reply within a couple of hours on working days.',
 }
 

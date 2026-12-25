@@ -44,7 +44,9 @@ Page changes inside the site are counted as page views automatically. If you ser
 | Structured data builder (Organization, Persons, offices, SoftwareApplication, Service, BreadcrumbList, FAQPage) | `src/seo/head.js` |
 | Share images (1200×630) | `npm run og` rewrites `public/og/*.png` (needs Edge or Chrome installed) |
 
-Adding a product or service: add it in `products.js`, add a title and description in `seo.js`, add FAQs in `faqs.js` (products only), run `npm run og` if it is a product, then `npm run build`.
+The build also writes `llms-full.txt` (the whole site as plain text for AI assistants). Add the company's official social profiles to `company.social` in `src/data/site.js` (LinkedIn, X, Facebook ...) so search engines and AI assistants can confirm who Tadhkira is. Keep titles under about 60 characters and descriptions under 160 in `seo.js`.
+
+Adding a product or service: add it in `products.js`, add a title and description in `seo.js`, add FAQs in `faqs.js`, run `npm run og` if it is a product, then `npm run build`.
 
 ## Change the content — no React knowledge needed
 

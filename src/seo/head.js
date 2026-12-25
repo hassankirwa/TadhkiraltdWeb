@@ -67,6 +67,7 @@ function organizationGraph() {
       image: abs(`/og/${homeSeo.image}`),
       email: company.email,
       telephone: company.phone,
+      ...(company.social?.length ? { sameAs: company.social } : {}),
       areaServed: area,
       founder: people.map((p) => ({ '@id': p['@id'] })),
       employee: people.map((p) => ({ '@id': p['@id'] })),

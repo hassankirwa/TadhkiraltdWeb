@@ -135,4 +135,120 @@ export const productFaqs = {
       a: 'Yes. A built-in AI assistant lets staff ask questions in plain language and get answers grounded in your own SOPs and documents.',
     },
   ],
+  'gov-revenue': [
+    {
+      q: 'Has Tadhkira built national tax and revenue systems?',
+      a: 'Yes. Tadhkira has built national tax and revenue systems for governments in Togo, Benin, Ghana, Somalia, Rwanda and Malawi.',
+    },
+    {
+      q: 'What does a government revenue system cover?',
+      a: 'Taxpayer registration with unique taxpayer IDs, online returns and automatic assessment, payments and collection through banks and mobile money, automatic reconciliation, live revenue dashboards by tax type, region and period, and compliance and audit tools with a full audit trail.',
+    },
+    {
+      q: 'Who are government revenue systems for?',
+      a: 'Ministries of finance, revenue authorities, and county and municipal governments.',
+    },
+    {
+      q: 'How does a government revenue project run?',
+      a: 'We start with a needs assessment and system design, then build and integrate, migrate your data, train officers, and support the system through go-live and after.',
+    },
+  ],
+  'web-apps': [
+    {
+      q: 'What kinds of web apps does Tadhkira build?',
+      a: 'Business websites, customer, staff and partner portals, internal dashboards, e-commerce shops with local and international payments, progressive web apps, and APIs that connect to your ERP and payment systems.',
+    },
+    {
+      q: 'Does Tadhkira host and maintain the web app after launch?',
+      a: 'Yes. We handle deployment, backups, updates and monitoring, and agree a maintenance plan with you at handover.',
+    },
+    {
+      q: 'Which technologies does Tadhkira use for web apps?',
+      a: 'React, Next.js, Node.js, Python, PostgreSQL and AWS.',
+    },
+  ],
+  'mobile-apps': [
+    {
+      q: 'Does Tadhkira build apps for both iOS and Android?',
+      a: 'Yes. We build cross-platform apps from one codebase to save time and cost, and native apps when speed or device features matter most.',
+    },
+    {
+      q: 'Can the app work with a weak or no internet connection?',
+      a: 'Yes. We design offline-first apps that keep working on weak or no connection.',
+    },
+    {
+      q: 'Will Tadhkira publish the app to Google Play and the App Store?',
+      a: 'Yes. We handle store submission as part of the project, along with an admin dashboard and a support plan.',
+    },
+  ],
+  saas: [
+    {
+      q: 'Can Tadhkira build a SaaS product from an idea?',
+      a: 'Yes. We help scope the product and MVP, build the platform from MVP to full product, set up the cloud, support the launch and plan how to scale.',
+    },
+    {
+      q: 'Does Tadhkira offer white-label platforms?',
+      a: 'Yes. We offer ready-made white-label platforms that you can brand and resell.',
+    },
+    {
+      q: 'Can a SaaS platform include billing and subscriptions?',
+      a: 'Yes. We build plans, trials, invoices and recurring payments into the platform, along with multi-tenant architecture, APIs and automated cloud deployments.',
+    },
+  ],
+  ai: [
+    {
+      q: 'What AI and automation solutions does Tadhkira build?',
+      a: 'AI agents and assistants for customers and staff, GPT integrations for your existing apps and ERP, process automation, data insight dashboards, machine-learning models for forecasting, scoring and fraud detection, and document AI that reads invoices, receipts and forms.',
+    },
+    {
+      q: 'Can an AI assistant work on WhatsApp?',
+      a: 'Yes. We build assistants that answer customers and staff on the web or on WhatsApp.',
+    },
+    {
+      q: 'Which AI tools does Tadhkira work with?',
+      a: 'OpenAI, Claude, TensorFlow, Python and LangChain.',
+    },
+  ],
+  iot: [
+    {
+      q: 'What can Tadhkira’s IoT solutions track?',
+      a: 'Vehicles, equipment and goods in real time, plus temperature, energy, water and environment sensors, with live dashboards, alerts and reports.',
+    },
+    {
+      q: 'Can IoT data feed into our ERP?',
+      a: 'Yes. We integrate device data into your ERP and other apps.',
+    },
+    {
+      q: 'Which industries is IoT for?',
+      a: 'Logistics, agriculture, manufacturing and facilities management.',
+    },
+  ],
+  cybersecurity: [
+    {
+      q: 'What does a security assessment cover?',
+      a: 'We look for weak points across your systems, network and cloud, then give you a security report and a fix plan.',
+    },
+    {
+      q: 'Does Tadhkira help with Kenya’s Data Protection Act?',
+      a: 'Yes. We support you with your obligations under Kenya’s Data Protection Act.',
+    },
+    {
+      q: 'Can Tadhkira train staff to spot phishing?',
+      a: 'Yes. Staff awareness training helps your team spot phishing and scams. We also set up access control with two-factor login, and backups with a recovery plan.',
+    },
+  ],
+  consulting: [
+    {
+      q: 'What does Tadhkira’s IT consulting include?',
+      a: 'Digital transformation roadmaps, project management, systems audits, vendor and tool selection, and technical due diligence for investors and buyers.',
+    },
+    {
+      q: 'Is the advice independent?',
+      a: 'Yes. We give independent advice, so you can choose the right software without the sales pitch.',
+    },
+    {
+      q: 'Can Tadhkira manage our technology project for us?',
+      a: 'Yes. We provide hands-on project management with Agile delivery, vendor management and delivery oversight, so projects land on time and on budget.',
+    },
+  ],
 }

@@ -6,8 +6,8 @@ import ProductLogo from './components/ProductLogo.jsx'
 import { Mark } from './components/Logo.jsx'
 import { routes, headHtml, headFor } from './seo/head.js'
 import { allOfferings, products } from './data/products.js'
-import { company } from './data/site.js'
-import { homeFaqs } from './data/faqs.js'
+import { company, directors, governments } from './data/site.js'
+import { homeFaqs, productFaqs } from './data/faqs.js'
 import { homeSeo, pageSeo } from './data/seo.js'
 
 // Used by scripts/prerender.mjs at build time. Not shipped to the browser.
@@ -25,4 +25,4 @@ export function render(url) {
 export const logoSvg = (slug) => renderToStaticMarkup(<ProductLogo slug={slug} size={220} />)
 export const markSvg = () => renderToStaticMarkup(<Mark size={96} />)
 
-export { routes, headHtml, headFor, allOfferings, products, company, homeFaqs, homeSeo, pageSeo }
+export { routes, headHtml, headFor, allOfferings, products, company, directors, governments, homeFaqs, productFaqs, homeSeo, pageSeo }
