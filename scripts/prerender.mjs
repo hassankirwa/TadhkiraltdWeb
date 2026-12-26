@@ -82,7 +82,7 @@ write(path.join(dist, 'llms.txt'), [
   '## Company',
   `- [Full site content in one file](${SITE}/llms-full.txt): every product, service, FAQ, director bio and office detail in plain text`,
   `- [Home](${SITE}/): Overview, government work, leadership, FAQs and contact form`,
-  '- Directors: Issa Ahmed (Co-founder & Director, project and product management, delivery, innovation and risk) and Hassan Kirwa (Co-founder & Director, technology and AI, design, development, testing and Agile delivery)',
+  '- Directors: Issa Ahmed (Co-founder & Director, project and product management, client delivery, innovation and risk) and Hassan Kirwa (Co-founder & Director, technology and AI, architecture, design, development and testing)',
   ...company.offices.map((o) => `- ${o.label}: ${o.address}. ${o.city} hours: ${company.officeHours.find((h) => h.city === o.city)?.hours} (${company.officeHours.find((h) => h.city === o.city)?.zone})`),
   `- Phone / WhatsApp: ${company.phone}`,
   `- Email: ${company.email}`,
