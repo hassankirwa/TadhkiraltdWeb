@@ -54,9 +54,9 @@ export const analytics = {
 export const directors = [
   {
     name: 'Issa Ahmed',
-    title: 'Co-founder & Director · Project & Product Management, Client Delivery, Innovation and Risk',
-    bio: 'Issa leads project and product management, client delivery, innovation and risk at Tadhkira. He takes every client system from scoping and planning through design, build and go-live, and shapes products from first idea to launch. He keeps projects on time and on budget by finding risks early and fixing them before they become problems, and he pushes the team to bring new ideas into the work. His background spans software project management, custom systems development and risk advisory. A Strathmore University alumnus.',
-    focus: ['Project management', 'Product management', 'Client delivery', 'Innovation', 'Risk'], // shown as tags on the card
+    title: 'Co-founder & Director · Project & Product Management, Delivery, Testing, Innovation and Risk',
+    bio: 'Issa leads project and product management, delivery, testing, innovation and risk at Tadhkira. He takes every client system from scoping and planning through design, build and go-live, and shapes products from first idea to launch. He keeps projects on time and on budget by finding risks early and fixing them before they become problems, and he pushes the team to bring new ideas into the work. His background spans software project management, custom systems development and risk advisory. A Strathmore University alumnus.',
+    focus: ['Project management', 'Product management', 'Delivery', 'Testing', 'Innovation', 'Risk'], // shown as tags on the card
     photo: issaPhoto, // replace the file in src/assets/team/ to change it
   },
   {
